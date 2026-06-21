@@ -1,0 +1,47 @@
+package arraysolutions.java.copy;
+
+import java.util.Scanner;
+
+public class Harshednumber {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+		// Check if a number is Harshed (Niven) Number
+
+		 //A number is Harshed if it is divisible by the sum of its digits.
+
+		 //Example: 18 → 1+8=9 → 18 % 9 == 0 → Harshed number.
+		// 21==> 2 + 1=3 --> 21%3 ==0 -> harshed number.
+		Scanner sc= new Scanner(System.in);
+		String choice;
+		do {
+			System.out.println("Enter the number: ");
+			int num=sc.nextInt();
+			
+				int n=num;
+				int sum=0;
+				while(num>0) {
+					sum=sum+num%10;
+					num=num/10;
+				
+			}
+			System.out.println("number is: "+ n);
+			System.out.println("Sum of digits: " + sum);
+			if(n%sum==0) {
+				System.out.println(n + " Is a harshed number");
+			}else {
+				System.out.println(n + " Is not a harshed number" );
+			}
+			sc.nextLine();
+            System.out.print("do you want to check it again?(y/n): ");
+            choice=sc.next().toLowerCase();
+            sc.nextLine();
+           
+        }while(choice.equals("y"));
+        System.out.println("Program exited...!");
+        sc.close();
+		
+	}
+
+}
